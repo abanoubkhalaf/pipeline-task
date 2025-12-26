@@ -1,0 +1,327 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-dark: #0f0f23;
+  --bg-sidebar: #1a1a2e;
+  --bg-node: #16213e;
+  --accent-blue: #4f46e5;
+  --accent-green: #10b981;
+  --accent-orange: #f59e0b;
+  --accent-purple: #8b5cf6;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border-color: #334155;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+}
+
+.app {
+  width: 100%;
+  height: 100vh;
+}
+
+.pipeline-editor {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.editor-canvas {
+  flex: 1;
+  height: 100%;
+}
+
+.node-palette {
+  width: 240px;
+  background: linear-gradient(180deg, var(--bg-sidebar) 0%, #0f0f1a 100%);
+  border-right: 1px solid var(--border-color);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.node-palette h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.palette-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.palette-section h3 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.palette-node {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: grab;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.palette-node:active {
+  cursor: grabbing;
+}
+
+.palette-node.input {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.05));
+  border-color: rgba(16, 185, 129, 0.3);
+  color: var(--accent-green);
+}
+
+.palette-node.input:hover {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(16, 185, 129, 0.1));
+  border-color: var(--accent-green);
+  transform: translateX(4px);
+}
+
+.palette-node.process {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.15), rgba(79, 70, 229, 0.05));
+  border-color: rgba(79, 70, 229, 0.3);
+  color: var(--accent-blue);
+}
+
+.palette-node.process:hover {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.25), rgba(79, 70, 229, 0.1));
+  border-color: var(--accent-blue);
+  transform: translateX(4px);
+}
+
+.palette-node.output {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(245, 158, 11, 0.05));
+  border-color: rgba(245, 158, 11, 0.3);
+  color: var(--accent-orange);
+}
+
+.palette-node.output:hover {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(245, 158, 11, 0.1));
+  border-color: var(--accent-orange);
+  transform: translateX(4px);
+}
+
+.palette-actions {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.execute-button {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  color: white;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+}
+
+.execute-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(79, 70, 229, 0.5);
+}
+
+.execute-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.custom-node {
+  min-width: 160px;
+  background: var(--bg-node);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  border: 2px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.custom-node:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.custom-node.executing {
+  animation: pulse 0.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: var(--shadow);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 8px 40px rgba(79, 70, 229, 0.5);
+  }
+}
+
+.node-header {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.node-icon {
+  font-size: 1rem;
+}
+
+.node-label {
+  color: var(--text-primary);
+}
+
+.node-body {
+  padding: 12px 14px;
+}
+
+.node-description {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.node-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.node-input:focus {
+  border-color: var(--accent-blue);
+}
+
+.node-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.node-result {
+  padding: 8px 14px;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.75rem;
+  color: var(--accent-green);
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: 0 0 10px 10px;
+}
+
+.output-result {
+  font-size: 0.8rem;
+}
+
+.output-result strong {
+  color: var(--accent-orange);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.output-result p {
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.input-node {
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.input-node .node-header {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), transparent);
+}
+
+.process-node {
+  border-color: rgba(79, 70, 229, 0.4);
+}
+
+.process-node .node-header {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.15), transparent);
+}
+
+.output-node {
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.output-node .node-header {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), transparent);
+}
+
+.handle-source,
+.handle-target {
+  width: 12px !important;
+  height: 12px !important;
+  border: 2px solid var(--accent-purple) !important;
+  background: var(--bg-node) !important;
+  transition: all 0.2s ease;
+}
+
+.handle-source:hover,
+.handle-target:hover {
+  background: var(--accent-purple) !important;
+  transform: scale(1.2);
+}
+
+.react-flow__edge-path {
+  stroke: var(--accent-purple) !important;
+  stroke-width: 2px !important;
+}
+
+.react-flow__background {
+  background-color: var(--bg-dark) !important;
+}
+
+.react-flow__controls {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.react-flow__controls-button {
+  background: var(--bg-sidebar) !important;
+  border-color: var(--border-color) !important;
+  fill: var(--text-secondary) !important;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--bg-node) !important;
+  fill: var(--text-primary) !important;
+}
